@@ -3,7 +3,7 @@ Powershell file and folder navigation
 Not finished and basic level. 
 
 - No requirements just download, store on any disk and add the function to your $PROFILE folder. 
-- tested with terminal and 
+- tested with terminal
 
 Example: 
 ```
