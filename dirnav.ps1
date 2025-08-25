@@ -29,7 +29,7 @@ function Show-Menu {
         $lastWidth   = [Console]::WindowWidth
         $lastHeight  = [Console]::WindowHeight
 
-        function Draw-Line([int]$rowIdx, [int]$itemIndex) {
+        function Show-Line([int]$rowIdx, [int]$itemIndex) {
             [Console]::SetCursorPosition(0, $startRow + $rowIdx)
             $width = [Console]::WindowWidth
             if ($itemIndex -ge $Items.Count) {
@@ -49,13 +49,13 @@ function Show-Menu {
             [Console]::ResetColor()
         }
 
-        function Draw-Page {
+        function Show-Page {
             for ($i = 0; $i -lt $visible; $i++) {
-                Draw-Line -rowIdx $i -itemIndex ($windowStart + $i)
+                Show-Line -rowIdx $i -itemIndex ($windowStart + $i)
             }
         }
 
-        Draw-Page
+        Show-Page
 
         while ($true) {
             if ($lastWidth -ne [Console]::WindowWidth -or $lastHeight -ne [Console]::WindowHeight) {
@@ -64,7 +64,7 @@ function Show-Menu {
                 $visible    = Get-Visible
                 if     ($selected -lt $windowStart)            { $windowStart = $selected }
                 elseif ($selected -ge $windowStart + $visible) { $windowStart = [Math]::Max(0, $selected - $visible + 1) }
-                Draw-Page
+                Show-Page
             }
 
             $key = [Console]::ReadKey($true)
@@ -91,7 +91,7 @@ function Show-Menu {
             if     ($selected -lt $windowStart)            { $windowStart = $selected }
             elseif ($selected -ge $windowStart + $visible) { $windowStart = $selected - $visible + 1 }
 
-            Draw-Page
+            Show-Page
         }
     }
     finally {
@@ -115,7 +115,7 @@ function Get-DirItems([string]$dir) {
     return $list
 }
 
-function Preview-File([string]$path) {
+function Show-FilePreview([string]$path) {
     if (-not (Test-Path $path -PathType Leaf)) { return }
     Clear-Host
     Write-Host "Preview: $path" -ForegroundColor Cyan
@@ -177,7 +177,7 @@ while ($true) {
         'Preview' {
             if ($null -ne $result.Index -and $result.Index -lt $items.Count) {
                 $item = $items[$result.Index]
-                if ($item.Kind -eq 'File') { Preview-File -path $item.Path }
+                if ($item.Kind -eq 'File') { Show-FilePreview -path $item.Path }
             }
             continue
         }
