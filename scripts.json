@@ -1,0 +1,16 @@
+[
+
+  {"id":1,  "name":"clean-meta",        "file":"clean-meta.ps1",      "ext":".ps1", "type":"powershell"},
+  {"id":2,  "name":"clmetenv",          "file":"clmetenv.ps1",        "ext":".ps1", "type":"powershell"},
+  {"id":3,  "name":"ClosePorts",        "file":"ClosePorts.ps1",      "ext":".ps1", "type":"powershell"},
+  {"id":4,  "name":"component_cleanup", "file":"component_cleanup.ps1","ext":".ps1", "type":"powershell"},
+  {"id":5,  "name":"img_check",         "file":"img_check.ps1",       "ext":".ps1", "type":"powershell"},
+  {"id":6,  "name":"ISOBuilder",        "file":"ISOBuilder.ps1",      "ext":".ps1", "type":"powershell"},
+  {"id":7,  "name":"net_throttle",      "file":"net_throttle.ps1",    "ext":".ps1", "type":"powershell"},
+  {"id":8, "name":"new_custom_os",     "file":"new_custom_os.ps1",   "ext":".ps1", "type":"powershell"},
+  {"id":9, "name":"remote-on-off",     "file":"remote-on-off.ps1",   "ext":".ps1", "type":"powershell"},
+  {"id":10, "name":"Tempcleanup",       "file":"Tempcleanup.ps1",     "ext":".ps1", "type":"powershell"},
+  {"id":11, "name":"windisktui",        "file":"windisktui.py",       "ext":".py",  "type":"python"},
+  {"id":12, "name":"wpn_orphan_manager_power_shell",       "file":"wpn_orphan_manager_power_shell.ps1",     "ext":".ps1", "type":"powershell"}
+]
+
